@@ -31,9 +31,9 @@ class PhpAmqpDriver implements Driver
     /**
      * @param AbstractConnection $connection
      * @param string             $exchange
-     * @param array              $defaultMessageParams
+     * @param array|null         $defaultMessageParams
      */
-    public function __construct(AbstractConnection $connection, $exchange, array $defaultMessageParams = null)
+    public function __construct(AbstractConnection $connection, $exchange, ?array $defaultMessageParams = null)
     {
         $this->connection = $connection;
         $this->exchange = $exchange;
@@ -71,7 +71,7 @@ class PhpAmqpDriver implements Driver
      */
     public function countMessages($queueName)
     {
-        list(,$messageCount) = $this->getChannel()->queue_declare($queueName, true);
+        [,$messageCount] = $this->getChannel()->queue_declare($queueName, true);
 
         return $messageCount;
     }
